@@ -6,6 +6,7 @@ public final class Operaciones {
     private static UnsupportedOperationException pendiente(Estado e,String metodo) {
         return new UnsupportedOperationException("TODO: "+metodo+" para "+e.tipo);
     }
+    // Arraylist
     public static Persona buscarPersona(Estado e,String id) {
         if(e.tipo==Estado.Tipo.ArrayList) {
             for(Persona p:e.personas.lista)if(p.id.equals(id))return p;
