@@ -34,6 +34,26 @@ public class PruebaRegistrarHashSet {
         System.out.println("Códigos nulo y vacío, y actividad nula: rechazados");
         System.out.println("Totales finales: 12 países, 6000 personas, 6901 inscripciones");
         System.out.println("Validadores de Flujo: OK");
+
+        //**** INICIO: HashSet - cancelarInscripcion ****//
+        Flujo.Resultado cancelacion=Flujo.probar(estado,datos,Flujo.Metodo.CANCELAR);
+        if(!Arrays.asList(true,true,false,false).equals(cancelacion.salida))
+            throw new AssertionError("Resultado de cancelarInscripcion incorrecto");
+        if(estado.inscripciones.conjunto.stream().anyMatch(i->i.id.equals("I00002-1") || i.id.equals("I00001-1")) ||
+           estado.inscripciones.conjunto.stream().noneMatch(i->i.id.equals("I00001-2") && i.idPersona.equals("P00001")) ||
+           estado.inscripciones.conjunto.stream().noneMatch(i->i.id.equals("I06000-N1") && i.idPersona.equals("P06000")) ||
+           !"CRI".equals(Operaciones.buscarPersona(estado,"P00002").codigoPais) ||
+           estado.paises.conjunto.size()!=12 || estado.personas.conjunto.size()!=6000 ||
+           estado.inscripciones.conjunto.size()!=6899)
+            throw new AssertionError("Estado incorrecto después de cancelarInscripcion");
+        if(Operaciones.cancelarInscripcion(estado,null))
+            throw new AssertionError("Se canceló una inscripción con código nulo");
+        new Flujo.Plan(datos,Flujo.Metodo.CANCELAR).validar(estado,cancelacion.salida);
+        System.out.println("cancelarInscripcion: "+cancelacion.salida+"; código null: false");
+        System.out.println("I00002-1 e I00001-1 eliminadas; P00002=CRI; I00001-2 e I06000-N1 conservadas");
+        System.out.println("Totales finales: 12 países, 6000 personas, 6899 inscripciones");
+        System.out.println("Validador de Flujo tras cancelación: OK");
+        //**** FIN: HashSet - cancelarInscripcion ****//
     }
 }
 //**** FIN: HashSet - registrarInscripcion ****//

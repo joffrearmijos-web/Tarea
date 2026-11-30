@@ -89,3 +89,74 @@ Validadores de Flujo: OK
 ```
 
 Los cinco resultados de registro corresponden, en orden, a inscripción válida, código repetido, persona/actividad repetida, persona inexistente y actividad inválida. El validador también comprobó el contenido completo de las colecciones. `git diff --check` terminó sin observaciones. Quedan pendientes los otros métodos de HashSet y las mediciones; no se probaron en esta tarea.
+
+## 2026-11-30: cancelarInscripcion
+
+- Herramienta: asistente de IA mediante Copilot SDK en VS Code.
+- Rama: `feat/hashset`.
+- Archivos: `src/Operaciones.java`, `tests/PruebaRegistrarHashSet.java` y este registro.
+- Datos: `datos/congreso_datos.csv` y los escenarios y validadores existentes en `Flujo.java`.
+
+### Prompt recibido
+
+> Continúa en feat/hashset. Revisa git status y lee AGENTS.md. Implementa únicamente cancelarInscripcion para HashSet en src/Operaciones.java.
+>
+> Usa el conjunto existente de inscripciones. Busca por código y usa Iterator.remove() para eliminar la inscripción encontrada. Devuelve true si la eliminaste y false si el código no existe o es null. Conserva las personas, los países y las demás inscripciones.
+>
+> Delimita el bloque nuevo con estos comentarios:
+> //**** INICIO: HashSet - cancelarInscripcion ****//
+> //**** FIN: HashSet - cancelarInscripcion ****//
+>
+> Amplía tests/PruebaRegistrarHashSet.java para ejecutar el escenario 4 después de los tres anteriores, sobre el mismo estado. Reutiliza Flujo.probar y los validadores existentes. Comprueba que:
+> - I00002-1 e I00001-1 se eliminan.
+> - I99999-1 y un segundo intento de cancelar I00002-1 devuelven false.
+> - P00002 sigue en CRI, P00001 conserva I00001-2 y la inscripción nueva I06000-N1 sigue presente.
+> - El resultado es [true, true, false, false] y quedan 12 países, 6000 personas y 6899 inscripciones.
+>
+> Compila los fuentes y la prueba con javac --release 11 y ejecuta los cuatro escenarios. Guarda el prompt completo, los comandos y las salidas reales en docs/evidencia-ia/hashset.md.
+>
+> Si todo pasa, haz un commit local con los cambios de esta tarea:
+> feat(hashset): implementar cancelarInscripcion
+>
+> Muéstrame los resultados y el hash del commit. Sin push ni PR.
+
+### Inspección y cambios
+
+`git status --short --branch` mostró:
+
+```text
+## feat/hashset...origin/feat/hashset
+?? nul
+```
+
+El archivo `nul` ya existía y no se modificó. Se agregó un bloque delimitado en `cancelarInscripcion` que recorre el conjunto existente y usa `Iterator.remove()` al encontrar el código. Se amplió la prueba para ejecutar el cuarto escenario en el mismo estado y comprobar también el código nulo y la integridad del estado. Se conservaron los validadores existentes.
+
+### Compilación y pruebas
+
+Comando ejecutado:
+
+```sh
+javac -version && java -version && mkdir -p /home/codespace/.copilot/session-state/c99fd5ae-72cc-40fe-96af-bfdd376bf370/files/cancelar-clases && javac --release 11 -encoding UTF-8 -d /home/codespace/.copilot/session-state/c99fd5ae-72cc-40fe-96af-bfdd376bf370/files/cancelar-clases src/*.java tests/PruebaRegistrarHashSet.java && java -cp /home/codespace/.copilot/session-state/c99fd5ae-72cc-40fe-96af-bfdd376bf370/files/cancelar-clases:. PruebaRegistrarHashSet
+```
+
+Salida real:
+
+```text
+javac 25.0.5.0.2
+openjdk version "25.0.5.0.2" 2026-10-22 LTS
+OpenJDK Runtime Environment Microsoft-15804669 (build 25.0.5.0.2+1-LTS)
+OpenJDK 64-Bit Server VM Microsoft-15804669 (build 25.0.5.0.2+1-LTS, mixed mode, sharing)
+buscarPersona: escenario e integridad OK
+corregirPais: [true, false, false, false]; P00002=CRI; P00003=COL; I00002-1=P00002
+Totales tras corregirPais: 12 países, 6000 personas, 6900 inscripciones
+registrarInscripcion: [true, false, false, false, false]
+Códigos nulo y vacío, y actividad nula: rechazados
+Totales finales: 12 países, 6000 personas, 6901 inscripciones
+Validadores de Flujo: OK
+cancelarInscripcion: [true, true, false, false]; código null: false
+I00002-1 e I00001-1 eliminadas; P00002=CRI; I00001-2 e I06000-N1 conservadas
+Totales finales: 12 países, 6000 personas, 6899 inscripciones
+Validador de Flujo tras cancelación: OK
+```
+
+Se usó JDK 25 con `--release 11`; esta ejecución no prueba el programa en una JVM 11. `git --no-pager diff --check` terminó sin observaciones. Permanecen pendientes `contarPersonasPorPais` para HashSet y las mediciones, fuera del alcance de esta tarea.

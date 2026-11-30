@@ -79,6 +79,13 @@ public final class Operaciones {
             while(it.hasNext())if(it.next().id.equals(codigo)){it.remove();return true;}
             return false;
         }
+        //**** INICIO: HashSet - cancelarInscripcion ****//
+        if(e.tipo==Estado.Tipo.HashSet) {
+            Iterator<Inscripcion> it=e.inscripciones.conjunto.iterator();
+            while(it.hasNext())if(it.next().id.equals(codigo)){it.remove();return true;}
+            return false;
+        }
+        //**** FIN: HashSet - cancelarInscripcion ****//
         // TODO: eliminar solo la inscripción. Conservar persona y país, aun sin otras inscripciones.
         throw pendiente(e,"cancelarInscripcion");
     }
