@@ -54,6 +54,24 @@ public class PruebaRegistrarHashSet {
         System.out.println("Totales finales: 12 países, 6000 personas, 6899 inscripciones");
         System.out.println("Validador de Flujo tras cancelación: OK");
         //**** FIN: HashSet - cancelarInscripcion ****//
+
+        //**** INICIO: HashSet - contarPersonasPorPais ****//
+        Flujo.Resultado conteo=Flujo.probar(estado,datos,Flujo.Metodo.CONTAR);
+        java.util.Map<?,?> resultado=(java.util.Map<?,?>)conteo.salida;
+        if(resultado.size()!=12 || resultado.values().stream().anyMatch(n->!Integer.valueOf(500).equals(n)) ||
+           estado.inscripciones.conjunto.size()!=6899)
+            throw new AssertionError("Conteo final incorrecto");
+        Estado conPaisVacio=new Estado(Estado.Tipo.HashSet,datos);
+        conPaisVacio.paises.conjunto.add(new Pais("ZZZ","País sin personas"));
+        java.util.Map<String,Integer> conteoPaisVacio=Operaciones.contarPersonasPorPais(conPaisVacio);
+        if(conteoPaisVacio.size()!=13 || !Integer.valueOf(0).equals(conteoPaisVacio.get("ZZZ")) ||
+           conteoPaisVacio.values().stream().mapToInt(Integer::intValue).sum()!=6000)
+            throw new AssertionError("No se incluyó el país sin personas");
+        System.out.println("contarPersonasPorPais: "+resultado);
+        System.out.println("País sin personas ZZZ: "+conteoPaisVacio.get("ZZZ")+"; total de personas: 6000");
+        System.out.println("Inscripciones finales: "+estado.inscripciones.conjunto.size());
+        System.out.println("Validador de Flujo tras conteo: OK");
+        //**** FIN: HashSet - contarPersonasPorPais ****//
     }
 }
 //**** FIN: HashSet - registrarInscripcion ****//

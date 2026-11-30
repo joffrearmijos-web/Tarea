@@ -373,3 +373,86 @@ Respuesta final del agente:
 Se conservó la ampliación existente del archivo y se cotejaron los prompts con la conversación disponible y los hashes con Git. Se completó la primera frase de un seguimiento, se distinguió un borrador de los mensajes enviados y se incorporaron resultados y respuestas recuperados. No se modificó código ni se ejecutaron nuevamente pruebas en esta revisión documental.
 
 Al revisar con `git --no-pager diff --check`, se detectaron espacios al final de las tres primeras líneas de metadatos. Se ajustaron como lista y se volvió a ejecutar la comprobación.
+
+## 2026-11-30: contarPersonasPorPais
+
+- Herramienta: asistente de IA mediante Copilot SDK en VS Code.
+- Rama: `feat/hashset`.
+- Archivos: `src/Operaciones.java`, `tests/PruebaRegistrarHashSet.java` y este registro.
+- Datos: `datos/congreso_datos.csv` y escenarios y validadores existentes en `Flujo.java`.
+
+### Prompt recibido
+
+> Continúa en feat/hashset y lee AGENTS.md. Confirma que cancelarInscripcion ya está implementado y que su escenario pasa. Si está listo, implementa contarPersonasPorPais para HashSet en src/Operaciones.java.
+>
+> Inicializa el mapa de resultados con todos los países en cero. Recorre el conjunto de personas una sola vez y suma una por su país, incluidas las personas sin inscripciones. Usa los marcadores INICIO y FIN en los bloques nuevos.
+>
+> Amplía la prueba existente para correr los cinco escenarios en orden sobre el mismo estado. Verifica que el conteo final dé 500 personas por cada uno de los 12 países y que se mantengan las 6899 inscripciones. Comprueba también que un país sin personas aparece con cero.
+>
+> Compila con javac --release 11, ejecuta las pruebas y guarda el prompt, los comandos y la salida real en docs/evidencia-ia/hashset.md. Si pasan, haz el commit local «feat(hashset): implementar contarPersonasPorPais» y muéstrame su hash. Sin push ni PR.
+
+### Inspección y cambios
+
+`git status --short --branch` mostró:
+
+```text
+## feat/hashset...origin/feat/hashset [ahead 2]
+ D Evidencia_IA_HashSet.md
+?? nul
+```
+
+La eliminación pendiente y el archivo no rastreado se dejaron intactos. Antes de editar se comprobó que `cancelarInscripcion` estaba implementado y que su escenario pasaba. Se añadió el bloque de conteo de HashSet: inicializa todos los países en cero y recorre una vez el conjunto de personas. La prueba ejecuta los cinco escenarios sobre el mismo estado y usa un estado adicional con un país sin personas para comprobar el cero.
+
+### Verificación previa de cancelarInscripcion
+
+```sh
+mkdir -p /home/codespace/.copilot/session-state/c99fd5ae-72cc-40fe-96af-bfdd376bf370/files/conteo-clases && javac --release 11 -encoding UTF-8 -d /home/codespace/.copilot/session-state/c99fd5ae-72cc-40fe-96af-bfdd376bf370/files/conteo-clases src/*.java tests/PruebaRegistrarHashSet.java && java -cp /home/codespace/.copilot/session-state/c99fd5ae-72cc-40fe-96af-bfdd376bf370/files/conteo-clases:. PruebaRegistrarHashSet
+```
+
+Salida real:
+
+```text
+buscarPersona: escenario e integridad OK
+corregirPais: [true, false, false, false]; P00002=CRI; P00003=COL; I00002-1=P00002
+Totales tras corregirPais: 12 países, 6000 personas, 6900 inscripciones
+registrarInscripcion: [true, false, false, false, false]
+Códigos nulo y vacío, y actividad nula: rechazados
+Totales finales: 12 países, 6000 personas, 6901 inscripciones
+Validadores de Flujo: OK
+cancelarInscripcion: [true, true, false, false]; código null: false
+I00002-1 e I00001-1 eliminadas; P00002=CRI; I00001-2 e I06000-N1 conservadas
+Totales finales: 12 países, 6000 personas, 6899 inscripciones
+Validador de Flujo tras cancelación: OK
+```
+
+### Compilación y pruebas de los cinco escenarios
+
+```sh
+javac -version && java -version && javac --release 11 -encoding UTF-8 -d /home/codespace/.copilot/session-state/c99fd5ae-72cc-40fe-96af-bfdd376bf370/files/conteo-clases src/*.java tests/PruebaRegistrarHashSet.java && java -cp /home/codespace/.copilot/session-state/c99fd5ae-72cc-40fe-96af-bfdd376bf370/files/conteo-clases:. PruebaRegistrarHashSet
+```
+
+Salida real:
+
+```text
+javac 25.0.5.0.2
+openjdk version "25.0.5.0.2" 2026-10-22 LTS
+OpenJDK Runtime Environment Microsoft-15804669 (build 25.0.5.0.2+1-LTS)
+OpenJDK 64-Bit Server VM Microsoft-15804669 (build 25.0.5.0.2+1-LTS, mixed mode, sharing)
+buscarPersona: escenario e integridad OK
+corregirPais: [true, false, false, false]; P00002=CRI; P00003=COL; I00002-1=P00002
+Totales tras corregirPais: 12 países, 6000 personas, 6900 inscripciones
+registrarInscripcion: [true, false, false, false, false]
+Códigos nulo y vacío, y actividad nula: rechazados
+Totales finales: 12 países, 6000 personas, 6901 inscripciones
+Validadores de Flujo: OK
+cancelarInscripcion: [true, true, false, false]; código null: false
+I00002-1 e I00001-1 eliminadas; P00002=CRI; I00001-2 e I06000-N1 conservadas
+Totales finales: 12 países, 6000 personas, 6899 inscripciones
+Validador de Flujo tras cancelación: OK
+contarPersonasPorPais: {ARG=500, BOL=500, BRA=500, CHL=500, COL=500, CRI=500, ECU=500, MEX=500, PAN=500, PER=500, PRY=500, URY=500}
+País sin personas ZZZ: 0; total de personas: 6000
+Inscripciones finales: 6899
+Validador de Flujo tras conteo: OK
+```
+
+Se usó JDK 25 con `--release 11`; esta ejecución no prueba el programa en una JVM 11. Las mediciones siguen fuera del alcance de esta tarea.

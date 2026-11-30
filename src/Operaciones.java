@@ -97,6 +97,15 @@ public final class Operaciones {
                 resultado.put(persona.codigoPais,resultado.get(persona.codigoPais)+1);
             return resultado;
         }
+        //**** INICIO: HashSet - contarPersonasPorPais ****//
+        if(e.tipo==Estado.Tipo.HashSet) {
+            Map<String,Integer> resultado=new TreeMap<>();
+            for(Pais pais:e.paises.conjunto)resultado.put(pais.id,0);
+            for(Persona persona:e.personas.conjunto)
+                resultado.put(persona.codigoPais,resultado.get(persona.codigoPais)+1);
+            return resultado;
+        }
+        //**** FIN: HashSet - contarPersonasPorPais ****//
         // TODO: contar PERSONAS únicas por país; incluir quienes no tengan inscripción.
         // El mapa devuelto es un resultado auxiliar, no reemplaza las colecciones activas.
         throw pendiente(e,"contarPersonasPorPais");
