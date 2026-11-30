@@ -60,6 +60,15 @@ public final class Operaciones {
                 if(i.id.equals(codigo) || (i.idPersona.equals(idPersona) && i.actividad.equals(actividad)))return false;
             e.inscripciones.lista.add(new Inscripcion(codigo,idPersona,actividad));return true;
         }
+        //**** INICIO: HashSet - registrarInscripcion ****//
+        if(e.tipo==Estado.Tipo.HashSet) {
+            if(codigo==null || codigo.trim().isEmpty() || !Datos.ACTIVIDADES.contains(actividad))return false;
+            if(buscarPersona(e,idPersona)==null)return false;
+            for(Inscripcion i:e.inscripciones.conjunto)
+                if(i.id.equals(codigo) || (i.idPersona.equals(idPersona) && i.actividad.equals(actividad)))return false;
+            return e.inscripciones.conjunto.add(new Inscripcion(codigo,idPersona,actividad));
+        }
+        //**** FIN: HashSet - registrarInscripcion ****//
         // TODO: validar persona, código único, actividad válida y combinación persona/actividad única.
         // Agregar solo la inscripción: no duplicar Persona ni Pais.
         throw pendiente(e,"registrarInscripcion");

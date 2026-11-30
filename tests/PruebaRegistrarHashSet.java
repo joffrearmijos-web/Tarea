@@ -1,0 +1,39 @@
+import java.util.Arrays;
+import java.util.List;
+
+//**** INICIO: HashSet - registrarInscripcion ****//
+public class PruebaRegistrarHashSet {
+    public static void main(String[] args) throws Exception {
+        Datos datos=new Datos();
+        Estado estado=new Estado(Estado.Tipo.HashSet,datos);
+        Flujo.probar(estado,datos,Flujo.Metodo.BUSCAR);
+        Flujo.Resultado correccion=Flujo.probar(estado,datos,Flujo.Metodo.CORREGIR);
+        Persona persona=Operaciones.buscarPersona(estado,"P00002");
+        Persona otra=Operaciones.buscarPersona(estado,"P00003");
+        boolean conservaInscripcion=estado.inscripciones.conjunto.stream()
+            .anyMatch(i->i.id.equals("I00002-1") && i.idPersona.equals("P00002"));
+        if(!"CRI".equals(persona.codigoPais) || !"COL".equals(otra.codigoPais) ||
+           !conservaInscripcion || estado.paises.conjunto.size()!=12 ||
+           estado.personas.conjunto.size()!=6000 || estado.inscripciones.conjunto.size()!=6900)
+            throw new AssertionError("Estado incorrecto después de corregirPais");
+        System.out.println("buscarPersona: escenario e integridad OK");
+        System.out.println("corregirPais: "+correccion.salida+"; P00002=CRI; P00003=COL; I00002-1=P00002");
+        System.out.println("Totales tras corregirPais: 12 países, 6000 personas, 6900 inscripciones");
+        if(args.length>0 && args[0].equals("corregir"))return;
+
+        Flujo.Resultado registro=Flujo.probar(estado,datos,Flujo.Metodo.REGISTRAR);
+        List<Boolean> esperado=Arrays.asList(true,false,false,false,false);
+        if(!esperado.equals(registro.salida) || estado.inscripciones.conjunto.size()!=6901)
+            throw new AssertionError("Resultado o total de registrarInscripcion incorrecto");
+        if(Operaciones.registrarInscripcion(estado,null,"P06000","Conferencias") ||
+           Operaciones.registrarInscripcion(estado,"   ","P06000","Conferencias") ||
+           Operaciones.registrarInscripcion(estado,"I06000-N4","P06000",null))
+            throw new AssertionError("Se aceptó una entrada inválida");
+        new Flujo.Plan(datos,Flujo.Metodo.REGISTRAR).validar(estado,registro.salida);
+        System.out.println("registrarInscripcion: "+registro.salida);
+        System.out.println("Códigos nulo y vacío, y actividad nula: rechazados");
+        System.out.println("Totales finales: 12 países, 6000 personas, 6901 inscripciones");
+        System.out.println("Validadores de Flujo: OK");
+    }
+}
+//**** FIN: HashSet - registrarInscripcion ****//
