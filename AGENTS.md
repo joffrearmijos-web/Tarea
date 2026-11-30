@@ -32,4 +32,13 @@ Delimita todo bloque de código nuevo de una estructura con comentarios en espa�
 
 ## Registro de IA
 
-Cuando la asistencia de IA influya en un entregable, conserva el prompt y los seguimientos pertinentes, los datos proporcionados, la respuesta, lo que se incorporó y la evidencia de verificación.
+Cuando la asistencia de IA influya en un entregable, actualiza el registro de la tarea en `docs/evidencia-ia/`. Usa un archivo por estructura o frente de trabajo, por ejemplo `hashset.md`, `hashmap.md` o `mediciones.md`. Si ya existe el archivo, agrega la entrada y conserva el historial.
+
+Por cada intervención pertinente, registra:
+
+- La fecha, la herramienta, la rama, la tarea y los archivos o métodos afectados.
+- El prompt completo tal como se envió y los seguimientos que cambiaron el resultado. Si solo tienes un borrador del prompt, identifícalo como tal.
+- Los datos y archivos proporcionados, la respuesta recibida y qué parte se incorporó, corrigió o descartó. Conserva la respuesta pertinente completa cuando esté disponible.
+- Los comandos ejecutados, los casos y resultados observados, y la salida relevante de compilación o pruebas. Guarda una referencia si la evidencia está en otro archivo. Indica las verificaciones pendientes y los resultados que no puedas recuperar.
+
+Actualiza la evidencia al terminar cada tarea e inclúyela en su commit. Para una tarea anterior, puedes anotar su hash si lo verificas con Git. Al terminar la tarea actual, comunica el hash de su commit junto al resultado, porque el hash se genera después de guardar el archivo.
