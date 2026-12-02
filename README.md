@@ -69,6 +69,18 @@ bash ejecutar.sh --verificar-base
 
 En Windows: `.\ejecutar.bat --verificar-base`.
 
+Si el equipo no tiene entorno gráfico disponible, pueden ejecutar el flujo completo de
+HashMap y generar un informe visual HTML sin abrir Swing:
+
+```bash
+bash ejecutar.sh --reporte-hashmap
+```
+
+El informe se guarda en `dist/reporte-hashmap.html`. Abran ese archivo con un navegador
+para ver los cinco escenarios validados, sus tiempos y el conteo final por país. También
+pueden indicar otra ruta como segundo argumento. En Windows:
+`.\ejecutar.bat --reporte-hashmap`.
+
 ### Gestión interactiva
 
 La aplicación abre en la pestaña `Gestión interactiva`. Pueden operar con los campos del formulario sin seguir un orden obligatorio:
@@ -85,7 +97,9 @@ La aplicación abre en la pestaña `Gestión interactiva`. Pueden operar con los
 
 Ejemplo: busquen P06000, que inicialmente pertenece a PAN y no tiene inscripciones. Cambien su país a CRI. Registren `I06000-N1` para `Taller de Java` y luego cancelen ese mismo código. La persona se conserva. También pueden seleccionar filas para copiar los códigos al formulario. La zona izquierda tiene desplazamiento vertical y los paneles se pueden redimensionar con sus separadores.
 
-ArrayList funciona desde la base. Las alternativas muestran el TODO correspondiente hasta que implementen sus operaciones. Sus instancias y cambios de uso libre se conservan al cambiar de estructura y regresar.
+ArrayList funciona desde la base. Las alternativas que todavía no estén implementadas
+muestran el TODO correspondiente. Sus instancias y cambios de uso libre se conservan al
+cambiar de estructura y regresar.
 
 ### Comparación de tiempos
 
