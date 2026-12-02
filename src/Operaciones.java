@@ -32,6 +32,12 @@ public final class Operaciones {
 		}
         
         
+        if(e.tipo==Estado.Tipo.HashMap) {
+            // HashMap usa el id_persona como clave, por lo que la búsqueda es directa.
+            if(id==null)return null;
+            return e.personas.mapa.get(id);
+        }
+        // TODO: resolver con las demás estructuras activas elegidas.
         throw pendiente(e,"buscarPersona");
     }
     public static boolean corregirPais(Estado e,String idPersona,String codigoPais) {
@@ -62,6 +68,25 @@ public final class Operaciones {
         }
         //**** FIN: HashSet - corregirPais ****//
         
+        if(e.tipo==Estado.Tipo.HashMap) {
+            // En HashMap no se crea una persona si los parámetros no permiten el cambio.
+            if(idPersona==null || codigoPais==null)return false;
+
+            // Primero se verifica que el país solicitado exista.
+            if(!e.paises.mapa.containsKey(codigoPais))return false;
+
+            // Luego se obtiene la persona por su id; null indica que no existe.
+            Persona persona=e.personas.mapa.get(idPersona);
+            if(persona==null)return false;
+
+            // Se rechaza el cambio si la persona ya pertenece a ese país.
+            if(persona.codigoPais.equals(codigoPais))return false;
+
+            // Se conserva el id y el nombre, cambiando solo el código de país.
+            Persona actualizada=new Persona(persona.id,persona.nombre,codigoPais);
+            e.personas.mapa.put(actualizada.id,actualizada);
+            return true;
+        }
         // TODO: validar país/persona y reemplazar la persona manteniendo su identidad.
         //corregirPais
 
@@ -107,6 +132,29 @@ public final class Operaciones {
         }
         //**** FIN: HashSet - registrarInscripcion ****//
         
+        if(e.tipo==Estado.Tipo.HashMap) {
+            // El código debe existir y no puede contener solo espacios.
+            if(codigo==null || codigo.trim().isEmpty())return false;
+
+            // La actividad debe pertenecer exactamente a las permitidas por Datos.
+            if(!Datos.ACTIVIDADES.contains(actividad))return false;
+
+            // La persona debe existir; no se crean personas nuevas al registrar.
+            if(idPersona==null || !e.personas.mapa.containsKey(idPersona))return false;
+
+            // El código de inscripción no puede repetirse en el mapa.
+            if(e.inscripciones.mapa.containsKey(codigo))return false;
+
+            // Tampoco se permite la misma persona con la misma actividad dos veces.
+            for(Inscripcion inscripcion:e.inscripciones.mapa.values()) {
+                if(inscripcion.idPersona.equals(idPersona) && inscripcion.actividad.equals(actividad))
+                    return false;
+            }
+
+            // Solo se agrega la inscripción nueva, conservando países y personas.
+            e.inscripciones.mapa.put(codigo,new Inscripcion(codigo,idPersona,actividad));
+            return true;
+        }
         // TODO: validar persona, código único, actividad válida y combinación persona/actividad única.
         // Agregar solo la inscripción: no duplicar Persona ni Pais.
         //registrarInscripcion
@@ -138,6 +186,11 @@ public final class Operaciones {
         }
         //**** FIN: HashSet - cancelarInscripcion ****//
         
+        if(e.tipo==Estado.Tipo.HashMap) {
+            // remove devuelve el elemento eliminado o null si el código no existe.
+            if(codigo==null)return false;
+            return e.inscripciones.mapa.remove(codigo)!=null;
+        }
         // TODO: eliminar solo la inscripción. Conservar persona y país, aun sin otras inscripciones.
         //cancelarInscripcion
 
@@ -174,6 +227,20 @@ public final class Operaciones {
         }
         //**** FIN: HashSet - contarPersonasPorPais ****//
         
+        if(e.tipo==Estado.Tipo.HashMap) {
+            // Se crea un mapa auxiliar de salida; las tres colecciones de Estado no cambian.
+            Map<String,Integer> resultado=new TreeMap<>();
+
+            // Primero se incluyen los 12 países, incluso con cero personas.
+            for(Pais pais:e.paises.mapa.values())resultado.put(pais.id,0);
+
+            // Después se cuenta cada persona una sola vez según su país actual.
+            for(Persona persona:e.personas.mapa.values()) {
+                if(resultado.containsKey(persona.codigoPais))
+                    resultado.put(persona.codigoPais,resultado.get(persona.codigoPais)+1);
+            }
+            return resultado;
+        }
         // TODO: contar PERSONAS únicas por país; incluir quienes no tengan inscripción.
         // El mapa devuelto es un resultado auxiliar, no reemplaza las colecciones activas.
         //contarPersonasPorPais	

@@ -11,14 +11,25 @@ public final class Mediciones {
         public Medicion(Object resultado,Long nanosegundos) { this.resultado=resultado;this.nanosegundos=nanosegundos; }
     }
     public static Medicion medir(Trabajo trabajo) {
-        // TODO TIEMPO: inicio con System.nanoTime(), ejecutar trabajo exactamente una vez,
-        // fin con System.nanoTime(); devolver el resultado y fin-inicio en nanosegundos.
-        // Esta versión permite usar ArrayList, pero no simula una medición.
-        return new Medicion(trabajo.ejecutar(),null);
+        // Se toma el primer instante antes de ejecutar el trabajo.
+        long inicio=System.nanoTime();
+
+        // El trabajo se ejecuta una sola vez y conserva su resultado.
+        Object resultado=trabajo.ejecutar();
+
+        // Se toma el segundo instante inmediatamente después de completar el trabajo.
+        long fin=System.nanoTime();
+        return new Medicion(resultado,fin-inicio);
     }
     public static void registrar(Estado.Tipo tipo,Flujo.Metodo metodo,long nanosegundos) {
-        // TODO REGISTRO: rechazar tiempos negativos y guardar en TIEMPOS.get(tipo)
-        // solo si ese método todavía no tiene tiempo. No sumar ni reemplazar el primero.
+        // Un tiempo negativo no representa una medición válida.
+        if(nanosegundos<0)throw new IllegalArgumentException("Los nanosegundos no pueden ser negativos.");
+
+        // Cada estructura conserva su propio mapa de tiempos por método.
+        Map<Flujo.Metodo,Long> tiempos=TIEMPOS.get(tipo);
+
+        // putIfAbsent guarda únicamente el primer tiempo y conserva los registros anteriores.
+        tiempos.putIfAbsent(metodo,nanosegundos);
     }
     public static void reiniciar() { for(Map<Flujo.Metodo,Long> tiempos:TIEMPOS.values())tiempos.clear(); }
 }

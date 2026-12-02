@@ -262,8 +262,16 @@ public final class App extends JPanel {
                 if(identidad!=e.personas.instancia() || e.personas.valores().size()!=6000)throw new AssertionError(t);
                 System.out.println(t+": 12 países, 6000 personas y 6900 inscripciones; instancia persistente."); }
             Estado e=new Estado(Estado.Tipo.ArrayList,datos);for(Flujo.Metodo m:Flujo.Metodo.values())Flujo.probar(e,datos,m);
-            if(e.siguientePaso!=5 || !Mediciones.TIEMPOS.get(e.tipo).isEmpty())throw new AssertionError("Base ArrayList");
-            System.out.println("ArrayList: cinco escenarios funcionales validados; sin tiempos simulados.");return;
+            if(e.siguientePaso!=5 || Mediciones.TIEMPOS.get(e.tipo).size()!=5)throw new AssertionError("Base ArrayList");
+            for(Long nanosegundos:Mediciones.TIEMPOS.get(e.tipo).values())
+                if(nanosegundos==null || nanosegundos<0)throw new AssertionError("Medición ArrayList");
+            System.out.println("ArrayList: cinco escenarios funcionales validados y tiempos reales registrados.");return;
+        }
+        if(args.length>0 && args[0].equals("--reporte-hashmap")) {
+            // Este modo genera el informe sin intentar abrir una ventana Swing.
+            Path destino=args.length>1?Paths.get(args[1]):Paths.get("dist","reporte-hashmap.html");
+            Path generado=ReporteHashMap.generar(datos,destino);
+            System.out.println("Flujo HashMap validado. Informe HTML generado: "+generado);return;
         }
         SwingUtilities.invokeLater(()->{ try { UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName()); }catch(Exception ignored){}
             App panel=new App(datos);JFrame ventana=new JFrame("Congreso · Gestión y comparación de estructuras");
