@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe gerencial del congreso</title>
+<style>
+:root{color-scheme:light;--ink:#18274b;--muted:#4a5d79;--paper:#f3f6fa;--line:#d6deea;--navy:#142849;--blue:#244fbc;--teal:#08796e;--mint:#e1f4ec;--white:#fff;--sand:#fef4de}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,"Segoe UI",sans-serif}
+header{background:var(--navy);color:var(--white);border-bottom:5px solid #2f59ad}
+.wrap,main{max-width:1160px;width:calc(100% - 56px);margin-inline:auto}
+header .wrap{padding-block:36px 42px}
+.eyebrow{margin:0 0 7px;color:#bad1f8;font-size:.81rem;font-weight:700;letter-spacing:.05em}
+h1{margin:0;font:700 clamp(2rem,5vw,3.45rem)/1.08 Georgia,serif;letter-spacing:-.025em}
+header p:last-child{margin:13px 0 0;color:#e0e9f9}
+h2,h3,p{margin-top:0}
+h2{margin-bottom:4px;font-size:1.34rem;line-height:1.2}
+h3{margin:0 0 5px;font-size:1.04rem}
+p{margin-bottom:10px}
+main{padding-block:24px 36px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:21px 23px;margin-bottom:17px}
+.filters{display:flex;gap:13px 15px;flex-wrap:wrap;align-items:end}
+.field{display:grid;gap:4px;flex:1 1 205px}
+label{font-weight:720;font-size:.87rem}
+select,button{font:inherit;border-radius:8px;min-height:41px}
+select{background:white;color:var(--ink);border:1px solid #8092b1;padding:7px 32px 7px 10px;width:100%}
+button{cursor:pointer;background:var(--blue);color:white;border:1px solid var(--blue);padding:7px 13px;font-size:.88rem;font-weight:700}
+button.secondary{background:white;color:#1a407e;border-color:#91a8d1}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:hover:enabled{filter:brightness(.9)}
+:focus-visible{outline:3px solid #d88915;outline-offset:3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.hint,.caption{color:var(--muted);font-size:.86rem}
+.hint{margin:9px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.card h2{font-size:.83rem;font-weight:700;color:var(--muted);margin:0}
+.card strong{font-size:1.52rem;letter-spacing:-.035em}
+.card small{display:block;color:var(--muted);font-size:.8rem;line-height:1.3}
+.card.best{border-color:#83bdb5;background:#eefaf5}
+.split{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start;gap:16px}
+.table-scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.89rem}
+th,td{padding:9px 8px;border-bottom:1px solid #dde5f0}
+thead th{background:#edf2f9;color:var(--ink)}
+th[scope=row],thead th:first-child{text-align:left}
+td,thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.table-scroll table{min-width:480px}
+tfoot th,tfoot td{font-weight:800;background:#f0f4fa;border-top:2px solid #829cc2}
+.winner{background:var(--mint)!important;color:#075a4e;font-weight:800}
+.marker{display:inline-grid;place-items:center;border-radius:50%;background:#087568;color:white;font-size:.66rem;width:16px;height:16px;margin-left:4px;vertical-align:middle}
+.mini{font-size:.8rem}
+.chart{margin-top:17px}
+.bar-row{display:grid;grid-template-columns:72px minmax(60px,1fr) 63px;align-items:center;gap:8px;margin:11px 0}
+.bar-name{font-size:.8rem;font-weight:700}
+.bar-track{height:15px;background:#e8edf5;border-radius:4px;overflow:hidden}
+.bar{height:100%;border-radius:4px;background:#7896cf}
+.bar.fast{background:var(--teal)}
+.bar-value{text-align:right;font-weight:700;font-size:.8rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis{display:flex;justify-content:space-between;margin:3px 71px 0 80px;color:var(--muted);font-size:.72rem}
+.insight{padding:11px 13px;border-left:3px solid var(--teal);background:#eef8f4;font-size:.89rem;margin:14px 0 0}
+details summary{cursor:pointer;font-weight:740;color:#244880}
+details[open] summary{margin-bottom:10px}
+.collections td{text-align:left;white-space:normal}
+.collections th[scope=row]{width:30%}
+.note{background:var(--sand);border:1px solid #efd9a4;padding:10px 13px;border-radius:8px;font-size:.87rem;margin:11px 0 0}
+.meta{color:var(--muted);font-size:.8rem;margin-top:16px}
+.no-data{color:var(--muted);font-size:.9rem}
+@media(max-width:980px){.split{grid-template-columns:1fr}.bar-row{grid-template-columns:90px minmax(70px,1fr) 70px}.axis{margin-left:98px;margin-right:78px}}
+@media(max-width:550px){.wrap,main{width:calc(100% - 26px)}header .wrap{padding-block:23px 28px}.panel{padding:14px}.cards{grid-template-columns:1fr}.card{padding:10px 13px}}
+@media print{body{background:white;font-size:10pt}header{background:white;color:var(--ink);border-bottom:1px solid var(--line)}header .wrap{padding-block:0 10px}header .eyebrow,header p:last-child{color:var(--muted)}h1{font-size:24pt}.wrap,main{width:100%;max-width:none}main{padding-top:10px}.actions,select,label,.hint{display:none}.filters{padding:0;border:0;margin:0}.panel,.card{break-inside:avoid;padding:10px;margin-bottom:9px}.split{display:block}.cards{gap:7px;margin-bottom:8px}.table-scroll{overflow:visible}.table-scroll table{min-width:0}.bar-track,.bar,.winner,.marker{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">UEES · Estructura de Datos</p>
+<h1>Informe gerencial del congreso</h1>
+<p>Desempeño de ArrayList, HashSet, HashMap y LinkedList en el mismo flujo de gestión.</p>
+</div></header>
+<main>
+<section class="panel filters" aria-label="Filtros y acciones">
+<div class="field"><label for="method">Escenario</label><select id="method"></select></div>
+<div class="field"><label for="collection">Colección que interviene</label><select id="collection">
+<option value="all">Todas las colecciones</option><option value="countries">Países</option><option value="people">Personas</option><option value="registrations">Inscripciones</option>
+</select></div>
+<div class="actions">
+<button id="download" type="button">Descargar CSV del alcance</button>
+<button id="reset" class="secondary" type="button">Restablecer</button>
+<button id="print" class="secondary" type="button">Imprimir</button>
+</div>
+<p class="hint" style="flex-basis:100%">El filtro de colección selecciona escenarios donde esa colección interviene. Cada dato sigue siendo el tiempo del escenario completo.</p>
+</section>
+<section class="cards" aria-label="Indicadores de la selección" aria-live="polite">
+<div class="card"><h2>Escenarios incluidos</h2><strong id="scenarioCount"></strong><small id="measureCount"></small></div>
+<div class="card best"><h2>Menor tiempo del alcance</h2><strong id="bestValue"></strong><small id="bestStructures"></small></div>
+<div class="card"><h2>Reducción frente a ArrayList</h2><strong id="difference"></strong><small>Suma de los mismos escenarios</small></div>
+</section>
+<div class="split">
+<section class="panel" aria-labelledby="matrixTitle">
+<h2 id="matrixTitle">Matriz de mediciones</h2>
+<p class="caption" id="scope" aria-live="polite"></p>
+<div class="table-scroll" tabindex="0" aria-label="Matriz comparativa con desplazamiento horizontal">
+<table aria-describedby="matrixLegend"><thead><tr id="matrixHead"></tr></thead><tbody id="matrixBody"></tbody><tfoot id="matrixFoot"></tfoot></table>
+</div>
+<p class="caption" id="matrixLegend" style="margin:10px 0 0"><span class="marker" aria-hidden="true" style="margin-left:0">✓</span> Menor tiempo de la fila. Los subtotales se calculan con los nanosegundos originales.</p>
+</section>
+<section class="panel" aria-labelledby="chartTitle">
+<h2 id="chartTitle">Tiempo por estructura</h2>
+<p class="caption">Suma del alcance seleccionado, en milisegundos.</p>
+<div class="chart" id="chart" aria-live="polite"></div>
+<p class="insight" id="insight"></p>
+</section>
+</div>
+<section class="panel" aria-labelledby="analysis">
+<h2 id="analysis">Interpretación de la serie completa</h2>
+<p><strong>HashMap obtuvo el menor total observado.</strong> El acceso por ID o código favoreció la búsqueda, la corrección y la cancelación. En el registro, las consultas por clave aceleran parte de la validación. La detección de una combinación persona y actividad repetida todavía recorre inscripciones.</p>
+<p><strong>LinkedList obtuvo el menor tiempo en el conteo.</strong> Ese escenario recorre los países y las personas en las cuatro alternativas. Las cancelaciones conservaron las personas y el conteo final dio 500 por país.</p>
+<p class="note">El cronómetro mide escenarios completos. La contribución por separado de países, personas e inscripciones requeriría mediciones internas adicionales.</p>
+</section>
+<section class="panel">
+<details id="dataRoles">
+<summary>Qué colecciones intervienen en cada escenario</summary>
+<table class="collections"><thead><tr><th scope="col">Escenario</th><th scope="col" style="text-align:left">Colecciones y trabajo</th></tr></thead><tbody id="roleBody"></tbody></table>
+</details>
+</section>
+<section class="panel" aria-labelledby="conditions">
+<h2 id="conditions">Condiciones y límites</h2>
+<p>Se ejecutó una serie en Windows, con Temurin 25.0.4.1 y el commit <code>746eb79</code>, en el orden ArrayList, HashSet, HashMap y LinkedList. Cada estructura partió del mismo archivo de 7.500 filas, con 12 países, 6.000 personas y 6.900 inscripciones iniciales. Los cambios se conservaron entre los cinco escenarios de cada estructura.</p>
+<p>Los 20 registros provienen de una corrida por terminal con los validadores y el cronómetro del proyecto. La carga del CSV y la validación final quedaron fuera del intervalo medido. El calentamiento de la JVM y la actividad del equipo pueden influir en una sola corrida, en particular en la primera búsqueda de ArrayList.</p>
+<p class="meta">Fuente: <code>tiempos_congreso.csv</code> · 20 registros únicos, todos con estado <code>MEDIDO</code> · 6 de diciembre de 2026</p>
+</section>
+</main>
+<script type="application/json" id="measurements">[{"estructura":"ArrayList","metodo":"buscarPersona","tiempo_ns":16395500,"estado":"MEDIDO"},{"estructura":"ArrayList","metodo":"corregirPais","tiempo_ns":734100,"estado":"MEDIDO"},{"estructura":"ArrayList","metodo":"registrarInscripcion","tiempo_ns":2676700,"estado":"MEDIDO"},{"estructura":"ArrayList","metodo":"cancelarInscripcion","tiempo_ns":756200,"estado":"MEDIDO"},{"estructura":"ArrayList","metodo":"contarPersonasPorPais","tiempo_ns":975700,"estado":"MEDIDO"},{"estructura":"HashSet","metodo":"buscarPersona","tiempo_ns":1802300,"estado":"MEDIDO"},{"estructura":"HashSet","metodo":"corregirPais","tiempo_ns":787700,"estado":"MEDIDO"},{"estructura":"HashSet","metodo":"registrarInscripcion","tiempo_ns":1933900,"estado":"MEDIDO"},{"estructura":"HashSet","metodo":"cancelarInscripcion","tiempo_ns":1363500,"estado":"MEDIDO"},{"estructura":"HashSet","metodo":"contarPersonasPorPais","tiempo_ns":734500,"estado":"MEDIDO"},{"estructura":"HashMap","metodo":"buscarPersona","tiempo_ns":10300,"estado":"MEDIDO"},{"estructura":"HashMap","metodo":"corregirPais","tiempo_ns":31100,"estado":"MEDIDO"},{"estructura":"HashMap","metodo":"registrarInscripcion","tiempo_ns":741300,"estado":"MEDIDO"},{"estructura":"HashMap","metodo":"cancelarInscripcion","tiempo_ns":6000,"estado":"MEDIDO"},{"estructura":"HashMap","metodo":"contarPersonasPorPais","tiempo_ns":931200,"estado":"MEDIDO"},{"estructura":"LinkedList","metodo":"buscarPersona","tiempo_ns":500900,"estado":"MEDIDO"},{"estructura":"LinkedList","metodo":"corregirPais","tiempo_ns":468600,"estado":"MEDIDO"},{"estructura":"LinkedList","metodo":"registrarInscripcion","tiempo_ns":1793900,"estado":"MEDIDO"},{"estructura":"LinkedList","metodo":"cancelarInscripcion","tiempo_ns":751100,"estado":"MEDIDO"},{"estructura":"LinkedList","metodo":"contarPersonasPorPais","tiempo_ns":640200,"estado":"MEDIDO"}]</script>
+<script>
+"use strict";
+const structures = ["ArrayList", "HashSet", "HashMap", "LinkedList"];
+const methods = [
+  { id: "buscarPersona", label: "Buscar persona", collections: ["people"], role: "Personas. Consulta por ID." },
+  { id: "corregirPais", label: "Corregir país", collections: ["countries", "people"], role: "Países y personas. Valida el país y actualiza la persona." },
+  { id: "registrarInscripcion", label: "Registrar inscripción", collections: ["people", "registrations"], role: "Personas e inscripciones. Comprueba la persona y los duplicados antes de agregar." },
+  { id: "cancelarInscripcion", label: "Cancelar inscripción", collections: ["registrations"], role: "Inscripciones. Elimina por código conservando a la persona y al país." },
+  { id: "contarPersonasPorPais", label: "Contar personas por país", collections: ["countries", "people"], role: "Países y personas. Inicializa los países en cero y cuenta a cada persona una vez." }
+];
+const source = JSON.parse(document.getElementById("measurements").textContent);
+const times = new Map(source.map(r => [r.estructura + "/" + r.metodo, r.tiempo_ns]));
+const $ = (id) => document.getElementById(id);
+const fmt = new Intl.NumberFormat("es-EC", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const percent = new Intl.NumberFormat("es-EC", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const ms = (ns) => fmt.format(ns / 1000000);
+let selectedRows = [];
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+function addCell(row, value, fastest) {
+  const cell = el("td", ms(value), fastest ? "winner" : "");
+  if (fastest) {
+    const badge = el("span", "✓", "marker");
+    badge.setAttribute("aria-label", "Menor tiempo");
+    cell.append(badge);
+  }
+  row.append(cell);
+}
+function selectedMethods(methodId, collectionId) {
+  return methods.filter(m => (methodId === "all" || m.id === methodId)
+    && (collectionId === "all" || m.collections.includes(collectionId)));
+}
+function aggregate(selected) {
+  return structures.map(s => ({
+    label: s, ns: selected.reduce((sum, m) => sum + times.get(s + "/" + m.id), 0)
+  }));
+}
+function csv(rows) {
+  const header = ["estructura", "metodo", "tiempo_ns", "estado"];
+  return [header.join(","), ...rows.map(r => header.map(k => r[k]).join(","))].join("\r\n") + "\r\n";
+}
+function render() {
+  const selected = selectedMethods($("method").value, $("collection").value);
+  const included = new Set(selected.map(m => m.id));
+  selectedRows = source.filter(r => included.has(r.metodo));
+  $("download").disabled = selectedRows.length === 0;
+  const totals = aggregate(selected);
+  const ascending = [...totals].sort((a,b) => a.ns - b.ns);
+  const min = ascending[0].ns;
+  const labels = ascending.filter(x => x.ns === min).map(x => x.label).join(", ");
+  $("scenarioCount").textContent = selected.length + " de 5";
+  $("measureCount").textContent = selectedRows.length + " mediciones reales · 4 estructuras";
+  $("bestValue").textContent = selected.length ? ms(min) + " ms" : "—";
+  $("bestStructures").textContent = selected.length ? labels : "Sin escenarios para esta selección";
+  $("difference").textContent = selected.length && totals[0].ns > 0
+    ? percent.format((1 - min / totals[0].ns) * 100) + " %" : "—";
+  $("scope").textContent = $("method").selectedOptions[0].textContent + " · " +
+    $("collection").selectedOptions[0].textContent + " · milisegundos";
+  $("matrixBody").replaceChildren();
+  $("matrixFoot").replaceChildren();
+  $("chart").replaceChildren();
+  if (!selected.length) {
+    const row = el("tr");
+    const msg = el("td", "El escenario seleccionado no usa esa colección.");
+    msg.colSpan = 5;
+    row.append(msg);
+    $("matrixBody").append(row);
+    $("insight").textContent = "Cambia el escenario o elige todas las colecciones.";
+    return;
+  }
+  for (const method of selected) {
+    const row = el("tr");
+    const label = el("th", method.label);
+    label.scope = "row";
+    row.append(label);
+    const results = structures.map(s => times.get(s + "/" + method.id));
+    const low = Math.min(...results);
+    results.forEach(value => addCell(row, value, value === low));
+    $("matrixBody").append(row);
+  }
+  const totalRow = el("tr"), title = el("th", "Total del alcance");
+  title.scope = "row";
+  totalRow.append(title);
+  totals.forEach(t => addCell(totalRow, t.ns, t.ns === min));
+  $("matrixFoot").append(totalRow);
+  const maximum = ascending.at(-1).ns || 1;
+  for (const t of ascending) {
+    const row = el("div", undefined, "bar-row");
+    const track = el("div", undefined, "bar-track");
+    const fill = el("div", undefined, "bar" + (t.ns === min ? " fast" : ""));
+    fill.style.width = (t.ns * 100 / maximum) + "%";
+    track.setAttribute("aria-hidden", "true");
+    track.append(fill);
+    row.append(el("span", t.label, "bar-name"), track, el("span", ms(t.ns), "bar-value"));
+    $("chart").append(row);
+  }
+  const axis = el("div", undefined, "axis");
+  axis.append(el("span", "0 ms"), el("span", ms(maximum) + " ms"));
+  $("chart").append(axis);
+  $("insight").textContent = "Menor tiempo observado en este alcance: " + labels + ", " + ms(min) + " ms.";
+}
+for (const label of ["Escenario", ...structures]) {
+  const head = el("th", label); head.scope = "col"; $("matrixHead").append(head);
+}
+for (const m of [{id:"all",label:"Todos los escenarios"}, ...methods]) {
+  const option = el("option", m.label); option.value = m.id; $("method").append(option);
+}
+for (const m of methods) {
+  const row = el("tr"), head = el("th", m.label); head.scope = "row";
+  row.append(head, el("td", m.role)); $("roleBody").append(row);
+}
+$("method").addEventListener("change", render);
+$("collection").addEventListener("change", render);
+$("reset").addEventListener("click", () => {
+  $("method").value = $("collection").value = "all";
+  render();
+});
+$("print").addEventListener("click", () => window.print());
+$("download").addEventListener("click", () => {
+  const blob = new Blob([csv(selectedRows)], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = el("a"); link.href = url;
+  link.download = selectedRows.length === source.length ? "tiempos_congreso.csv" : "tiempos_congreso_filtrado.csv";
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+render();
+</script>
+</body>
+</html>
