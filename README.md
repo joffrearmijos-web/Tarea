@@ -5,9 +5,9 @@ MSc. Lessette Carolina Zambrano Zurita – Docente UEES
 
 ## 1. Objetivo y alcance
 
-Comparen los cinco métodos del sistema de un congreso utilizando cuatro estructuras: ArrayList y otras tres elegidas entre LinkedList, HashSet, TreeSet, HashMap y TreeMap.
+El proyecto compara cinco operaciones de gestión de un congreso en cuatro estructuras de Java. Se usa **ArrayList** como referencia y se eligieron **HashSet, HashMap y LinkedList** como alternativas.
 
-La base entrega ArrayList funcional. Implementen los cinco métodos para sus tres alternativas y completen los TODO de medición y almacenamiento estático de tiempos. Cada alternativa debe usar la misma estructura para las tres colecciones: países, personas e inscripciones. Por ejemplo, si prueban HashSet, las tres deben ser HashSet; no combinen una lista de personas con un mapa de inscripciones en esa prueba.
+La base ya incluía ArrayList. La entrega implementa los cinco métodos para las tres alternativas y registra sus tiempos. En cada prueba, países, personas e inscripciones usan el mismo tipo de colección.
 
 Los cinco métodos son:
 
@@ -27,13 +27,15 @@ La interfaz incluye un cuadro de cinco filas por cuatro estructuras y un gráfic
 | `src/Modelo.java` | Entidades Pais, Persona e Inscripcion, relacionadas por códigos. |
 | `src/Datos.java` | Lectura del CSV y eliminación de repeticiones de entidades durante la carga. |
 | `src/Estado.java` | Condicional de instanciación y tres colecciones persistentes del mismo tipo. |
-| `src/Operaciones.java` | Cinco operaciones funcionales con ArrayList y TODO para las alternativas elegidas. |
-| `src/Mediciones.java` | TODO de toma de tiempos y registro estático por método/estructura. |
+| `src/Operaciones.java` | Cinco operaciones para ArrayList, HashSet, HashMap y LinkedList. |
+| `src/Mediciones.java` | Medición en nanosegundos y registro del primer tiempo válido por método y estructura. |
 | `src/Flujo.java` | Escenarios comunes, orden, comprobación de resultados y protección del estado ante errores. |
 | `src/App.java` | Interfaz, selección de alternativas, cuadro comparativo, gráfico y exportación. |
 | `compilar.sh` / `compilar.bat` | Compilan y generan el ejecutable con el CSV incorporado. |
 | `ejecutar.sh` / `ejecutar.bat` | Compilan, generan el JAR y abren la aplicación en un solo paso. |
-| `dist/BaseColecciones.jar` | Ejecutable de la base. Deben reconstruirlo después de cambiar el código. |
+| `dist/BaseColecciones.jar` | Ejecutable Java. Los lanzadores lo reconstruyen a partir de los fuentes actuales. |
+| [`docs/tiempos_congreso.csv`](docs/tiempos_congreso.csv) | Resultados de la serie grupal. Contiene 20 registros con estado `MEDIDO`. |
+| [`docs/evidencia-ia/`](docs/evidencia-ia/) | Registros de uso de IA de HashSet, HashMap y LinkedList. |
 
 Completen `Operaciones.java` y `Mediciones.java`. Mantengan las firmas, datos, secuencia y validadores proporcionados. No modifiquen los escenarios para que una implementación incorrecta apruebe la comprobación.
 
@@ -97,15 +99,13 @@ La aplicación abre en la pestaña `Gestión interactiva`. Pueden operar con los
 
 Ejemplo: busquen P06000, que inicialmente pertenece a PAN y no tiene inscripciones. Cambien su país a CRI. Registren `I06000-N1` para `Taller de Java` y luego cancelen ese mismo código. La persona se conserva. También pueden seleccionar filas para copiar los códigos al formulario. La zona izquierda tiene desplazamiento vertical y los paneles se pueden redimensionar con sus separadores.
 
-ArrayList funciona desde la base. Las alternativas que todavía no estén implementadas
-muestran el TODO correspondiente. Sus instancias y cambios de uso libre se conservan al
-cambiar de estructura y regresar.
+Las cuatro estructuras elegidas admiten las operaciones de gestión interactiva. Sus instancias y cambios de uso libre se conservan al cambiar de estructura y regresar.
 
 ### Comparación de tiempos
 
 La pestaña `Comparación de tiempos` contiene los cinco escenarios estandarizados, la tabla, el gráfico y la exportación CSV. Esta comparación utiliza un estado independiente del uso libre, cargado desde el mismo CSV original. Así pueden experimentar con el formulario sin cambiar las condiciones del flujo de evaluación.
 
-Dentro de la comparación, los pasos 1 a 5 sí conservan sus cambios y deben ejecutarse en el orden definido más adelante. El uso libre no agrega tiempos al cuadro comparativo. Para medir completen los TODO de `Mediciones.java` y ejecuten los botones de escenarios.
+En la comparación, los pasos 1 a 5 conservan sus cambios y se ejecutan en el orden indicado más adelante. Los botones de escenarios registran los tiempos de comparación. La gestión interactiva mantiene su estado aparte.
 
 ## 4. Carga común y relaciones
 
@@ -129,7 +129,7 @@ En HashMap y TreeMap las claves son el código del país, el ID de la persona y 
 
 ## 5. Selección e instancia activa
 
-Usen `Elegir las otras 3 estructuras` para seleccionar tres alternativas distintas. ArrayList permanece en la comparación. Las alternativas visibles al iniciar son editables y no constituyen una selección obligatoria. Aplicar otra selección reinicia la comparación.
+En `Elegir las otras 3 estructuras`, seleccionen **HashSet, HashMap y LinkedList**, en ese orden. ArrayList permanece como referencia. La lista inicial incluye TreeSet, así que ajusten la selección antes de iniciar la serie. Aplicar otra selección reinicia la comparación.
 
 El condicional de `Estado.Almacen` ya instancia las colecciones para cada modo. El estado de cada estructura se crea al seleccionarla por primera vez y se conserva al cambiar a otra y regresar. Los cinco botones de cada modo reciben su mismo estado. Gestión interactiva y comparación tienen estados independientes por estructura.
 
@@ -241,16 +241,9 @@ La suma debe ser 6000. El CSV inicial tiene ECU=501 y CRI=499; el cambio de P000
 
 El orden de claves del resultado puede variar. Se validan las doce cantidades exactas. Final: 12 países, 6000 personas y 6899 inscripciones.
 
-## 12. TODO de toma de tiempos
+## 12. Medición de tiempos
 
-Completen `Mediciones.medir(Trabajo trabajo)`:
-
-1. Tomen el instante inicial con `System.nanoTime()`.
-2. Ejecuten `trabajo.ejecutar()` exactamente una vez y conserven su resultado.
-3. Tomen el instante final.
-4. Devuelvan `Medicion` con ese resultado y la diferencia en nanosegundos.
-
-La base actual ejecuta el trabajo y devuelve tiempo null. Esto permite usar ArrayList sin presentar una medición falsa. Sustituyan ese comportamiento por la medición real. No ejecuten dos veces el trabajo para obtener su resultado.
+`Mediciones.medir(Trabajo trabajo)` usa `System.nanoTime()` antes y después de ejecutar `trabajo.ejecutar()` una sola vez. Devuelve el resultado del escenario y el tiempo transcurrido en nanosegundos.
 
 | Dentro del tiempo | Fuera del tiempo, resuelto por la base |
 |---|---|
@@ -263,18 +256,13 @@ La función de contar por país puede construir su mapa de salida dentro del int
 
 Si registrar inscripción utiliza buscar persona como auxiliar, ese trabajo pertenece al tiempo de registrar. No añadan otro registro de buscar: cada botón produce el tiempo del método seleccionado.
 
-## 13. TODO de almacenamiento estático
+## 13. Registro de tiempos
 
-Completen `Mediciones.registrar(tipo, metodo, nanosegundos)` usando `Mediciones.TIEMPOS`:
-
-- Rechacen un tiempo negativo.
-- Guarden solo el primer tiempo de ese método en esa estructura.
-- Si ya existe una medición, consérvenla sin sumar ni reemplazar.
-- No modifiquen registros de otros métodos ni de otras estructuras.
+`Mediciones.registrar(tipo, metodo, nanosegundos)` rechaza tiempos negativos y usa `Mediciones.TIEMPOS` para conservar el primer tiempo válido de cada método y estructura.
 
 El registro se llama después de comprobar el resultado y las colecciones. El almacenamiento es estático durante la sesión: no se crea otro mapa en cada clic ni en cada operación. Cierren y abran el programa para una sesión nueva; el CSV exportado conserva la evidencia de la serie anterior.
 
-Un método funcional con los TODO de medición o registro pendientes se muestra como `Probado · sin tiempo`. Esto no equivale a un tiempo de cero. Un método todavía no ejecutado aparece como `Pendiente`.
+La tabla muestra `Pendiente` hasta que se ejecuta el escenario. Un escenario validado con un tiempo registrado muestra su duración en milisegundos.
 
 Ejemplo: buscar, corregir y registrar con tiempos válidos en ArrayList producen tres métodos medidos y un total parcial igual a la suma de ESOS tres tiempos. Repetir un botón no aumenta el contador ni el total. Otra estructura conserva sus propios registros.
 
@@ -282,15 +270,11 @@ Para comparar totales, las cuatro estructuras deben completar los mismos cinco m
 
 ## 14. Procedimiento de comparación
 
-1. Seleccionen las tres alternativas que implementará su grupo.
-2. Completen los cinco métodos para cada alternativa y ambos TODO de Mediciones.
-3. Compilen y abran con `bash ejecutar.sh` en Mac o `ejecutar.bat` en Windows. Entren en `Comparación de tiempos`.
-4. Definan las mismas tres alternativas en la interfaz y pulsen `Reiniciar comparación`.
-5. Seleccionen ArrayList y ejecuten los pasos 1 a 5 en orden.
-6. Cambien a la primera alternativa y repitan el mismo flujo. Continúen con las otras dos, usando el mismo equipo, JVM, datos y orden de alternativas en su serie.
-7. Comprueben cinco tiempos por estructura: veinte mediciones en el cuadro 5 × 4.
-8. Repitan un botón completado y cambien de colección y regresen: el estado y el primer tiempo deben conservarse.
-9. Exporten `tiempos_congreso.csv` y revisen las veinte filas con estado `MEDIDO`.
+1. Compilen y abran la aplicación con `bash ejecutar.sh` en macOS o `.\ejecutar.bat` en Windows. Entren en `Comparación de tiempos`.
+2. En `Elegir las otras 3 estructuras`, seleccionen **HashSet, HashMap y LinkedList**. Pulsen `Reiniciar comparación` antes de comenzar.
+3. Ejecuten los pasos 1 a 5 con **ArrayList**. Repitan el flujo con **HashSet**, **HashMap** y **LinkedList**, en ese orden, usando el mismo equipo, JVM y CSV. Mantengan la misma sesión entre estructuras.
+4. Comprueben que el cuadro 5 × 4 muestre veinte tiempos. Repitan un escenario completado o cambien de estructura y regresen para comprobar que el estado y el primer tiempo se conservan.
+5. Para guardar los resultados de la nueva corrida, usen `Exportar tiempos CSV` y comprueben que el archivo tenga veinte filas con estado `MEDIDO`. La corrida de entrega está en [`docs/tiempos_congreso.csv`](docs/tiempos_congreso.csv).
 
 La tabla y el gráfico muestran milisegundos; el CSV conserva nanosegundos. Las tablas de personas e inscripciones muestran hasta 500 filas por comodidad visual. Todos los métodos trabajan sobre las colecciones completas.
 
