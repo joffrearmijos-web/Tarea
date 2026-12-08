@@ -1,5 +1,7 @@
 # Evidencia de uso de IA para HashSet
 
+Javier Gaona
+
 - **Proyecto:** Gestión de un congreso y comparación de colecciones.
 - **Rama:** `feat/hashset`.
 - **Periodo documentado:** 25 a 30 de noviembre de 2026, hora de Ecuador.

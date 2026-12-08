@@ -1,5 +1,7 @@
 # Registro de uso de IA: HashMap y materiales de explicación
 
+Oscar Bernal
+
 ## Identificación
 
 - **Fecha del registro:** 2026-12-07.
